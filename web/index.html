@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="description" content="Rover Control System - Offline ROS2 Web Interface">
+
+    <title>Rover Control</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- Telemetry Display Panel -->
+            <section class="telemetry-panel" aria-label="Telemetry Display">
+                <div class="telemetry-row">
+                    <span class="telemetry-label">linear: x</span>
+                    <span class="telemetry-value" id="linear-x">0.00</span>
+                </div>
+                <div class="telemetry-row">
+                    <span class="telemetry-label">angular: z</span>
+                    <span class="telemetry-value" id="angular-z">0.00</span>
+                </div>
+            </section>
+
+            <!-- Control Pad -->
+            <section class="control-panel" aria-label="Rover Controls">
+                <div class="control-grid">
+                    <!-- Row 1: DIFF LEFT, UP, DIFF RIGHT -->
+                    <button class="control-btn direction-btn" id="btn-diff-left" data-linear="1" data-angular="0.5"
+                        aria-label="Differential Left - Forward with left turn">
+                        <span class="btn-text">DIFF LEFT</span>
+                    </button>
+
+                    <button class="control-btn direction-btn" id="btn-up" data-linear="1" data-angular="0"
+                        aria-label="Forward">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 19V5M5 12l7-7 7 7" />
+                        </svg>
+                    </button>
+
+                    <button class="control-btn direction-btn" id="btn-diff-right" data-linear="1" data-angular="-0.5"
+                        aria-label="Differential Right - Forward with right turn">
+                        <span class="btn-text">DIFF RIGHT</span>
+                    </button>
+
+                    <!-- Row 2: LEFT, ARM/DISARM, RIGHT -->
+                    <button class="control-btn direction-btn" id="btn-left" data-linear="0" data-angular="0.5"
+                        aria-label="Rotate Left">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+
+                    <button class="control-btn mode-btn" id="btn-mode" aria-label="Toggle Armed/Disarmed Mode">
+                        <svg class="mode-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        <span class="mode-btn-text">DISARMED</span>
+                    </button>
+
+                    <button class="control-btn direction-btn" id="btn-right" data-linear="0" data-angular="-0.5"
+                        aria-label="Rotate Right">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <!-- Row 3: Empty, DOWN, Empty -->
+                    <div class="control-spacer"></div>
+
+                    <button class="control-btn direction-btn" id="btn-down" data-linear="-1" data-angular="0"
+                        aria-label="Backward">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M19 12l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div class="control-spacer"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>
